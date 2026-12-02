@@ -1,0 +1,204 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  font-family: 'Tahoma', 'Segoe UI', Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  background: #000;
+}
+
+.xp-desktop {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #245edb 0%, #3a80f6 48%, #5ca438 49%, #3f7c23 100%);
+  transition: filter 0.3s ease;
+}
+
+.xp-desktop.corrupted-mid {
+  filter: contrast(1.12) saturate(1.25);
+}
+
+.xp-desktop.corrupted-high {
+  animation: screenJitter 0.35s infinite;
+  filter: contrast(1.25) hue-rotate(-14deg);
+}
+
+@keyframes screenJitter {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 1px); }
+  50% { transform: translate(2px, -1px); }
+  75% { transform: translate(-1px, -2px); }
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.14) 3px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
+  z-index: 9990;
+}
+
+/* XP Window */
+.xp-window {
+  position: absolute;
+  background: #ece9d8;
+  border: 3px solid #0054e3;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  box-shadow: 4px 6px 18px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.xp-window.virus-window {
+  border-color: #b91c1c;
+}
+
+.xp-titlebar {
+  background: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 40%, #06f 88%, #06f 93%, #005bff 95%, #003dd7 96%, #003dd7 100%);
+  color: white;
+  padding: 5px 8px;
+  font-weight: bold;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: grab;
+  text-shadow: 1px 1px 1px #000;
+}
+
+.xp-titlebar:active {
+  cursor: grabbing;
+}
+
+.xp-window.virus-window .xp-titlebar {
+  background: linear-gradient(180deg, #ef4444 0%, #991b1b 50%, #7f1d1d 100%);
+}
+
+.xp-close-btn {
+  width: 21px;
+  height: 21px;
+  background: linear-gradient(180deg, #f88b73 0%, #d83b1e 50%, #b42107 100%);
+  border: 1px solid #fff;
+  border-radius: 3px;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.xp-close-btn:hover {
+  filter: brightness(1.15);
+}
+
+.xp-btn {
+  background: linear-gradient(180deg, #ffffff 0%, #e3dfd3 100%);
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: #000;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+.xp-btn:hover {
+  border-color: #e59700;
+  background: linear-gradient(180deg, #fff8e8 0%, #f5e2b8 100%);
+}
+
+.xp-btn:active {
+  background: #d6d2c2;
+}
+
+.xp-btn.danger {
+  background: linear-gradient(180deg, #fee2e2 0%, #fca5a5 100%);
+  border-color: #991b1b;
+  color: #7f1d1d;
+  font-weight: bold;
+}
+
+/* Taskbar */
+.xp-taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 34px;
+  background: linear-gradient(180deg, #245edb 0%, #3f8cf3 9%, #245edb 18%, #245edb 92%, #1941a5 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 9000;
+  border-top: 1px solid #3888ff;
+}
+
+.xp-start-btn {
+  height: 100%;
+  padding: 0 16px 0 12px;
+  background: linear-gradient(180deg, #3c9d3c 0%, #48b848 12%, #338a33 88%, #226622 100%);
+  border: none;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+  color: white;
+  font-weight: bold;
+  font-style: italic;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.4);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.xp-start-btn:hover {
+  filter: brightness(1.08);
+}
+
+/* Desktop Icons */
+.desktop-icon {
+  width: 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: white;
+  text-align: center;
+  font-size: 12px;
+  text-shadow: 1px 1px 2px #000, 0 0 4px #000;
+}
+
+.desktop-icon:hover {
+  background: rgba(11, 97, 255, 0.35);
+  outline: 1px dotted rgba(255, 255, 255, 0.7);
+}
+
+/* Parasite Assistant */
+@keyframes floatBounce {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+
+.parasite-bot {
+  animation: floatBounce 2.2s ease-in-out infinite;
+}
