@@ -3,7 +3,7 @@
 A psychological retro-OS survival puzzle built entirely with **React**, **Vite**, and the **Web Audio API**.
 
 ## Live Demo & Repository
-- **Deployed Application:** https://parasite-os.vercel.app (update with your actual Vercel URL)
+- **Deployed Application:** https://parasite-pivd68wf6-adik12.vercel.app
 - **GitHub Repository:** https://github.com/Adik2005/parasite-os
 
 ---
